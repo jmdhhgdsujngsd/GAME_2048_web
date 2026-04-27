@@ -1,0 +1,203 @@
+.game-page {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  text-align: left;
+}
+
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.title-block {
+  flex: 1 1 200px;
+}
+
+.game-title {
+  margin: 0 0 8px;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #776e65;
+  line-height: 1;
+}
+
+.game-sub {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #776e65;
+  line-height: 1.45;
+  max-width: 280px;
+}
+
+.scores {
+  display: flex;
+  gap: 8px;
+}
+
+.score-box {
+  background: #bbada0;
+  border-radius: 6px;
+  padding: 6px 16px;
+  min-width: 72px;
+  text-align: center;
+}
+
+.score-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #eee4da;
+  line-height: 1.2;
+}
+
+.score-value {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.toolbar {
+  margin-bottom: 16px;
+}
+
+.btn-new {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #8f7a66;
+  color: #f9f6f2;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-new:hover {
+  background: #9f8a76;
+}
+
+.btn-new:focus-visible {
+  outline: 2px solid #edc22e;
+  outline-offset: 2px;
+}
+
+.board-wrap {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  border-radius: 8px;
+  background: #bbada0;
+  padding: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 8px;
+  aspect-ratio: 1;
+  max-width: 100%;
+}
+
+.cell {
+  border-radius: 4px;
+  background: rgba(238, 228, 218, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  min-height: 0;
+}
+
+.cell.tile {
+  animation: pop 0.12s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 8px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.overlay-win {
+  background: rgba(237, 194, 46, 0.88);
+}
+
+.overlay-lose {
+  background: rgba(238, 228, 218, 0.92);
+}
+
+.overlay-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #776e65;
+}
+
+.overlay-win .overlay-title {
+  color: #f9f6f2;
+}
+
+.btn-overlay {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #8f7a66;
+  color: #f9f6f2;
+  cursor: pointer;
+}
+
+.btn-overlay:hover {
+  background: #9f8a76;
+}
+
+@media (prefers-color-scheme: dark) {
+  .game-title,
+  .game-sub {
+    color: #d4cdc4;
+  }
+
+  .overlay-title {
+    color: #5c554c;
+  }
+
+  .overlay-win .overlay-title {
+    color: #f9f6f2;
+  }
+}
